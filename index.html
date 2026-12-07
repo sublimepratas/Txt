@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0e10" />
+  <meta name="description" content="MotionType Studio — editor de tipografia cinética e motion design para criativos." />
+  <title>MotionType Studio — Kinetic Type Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=DM+Sans:wght@400;500;600;700;800;900&family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="MotionType Studio início">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span class="brand-word">MOTION<span>TYPE</span></span>
+        <span class="brand-edition">STUDIO <b>02</b></span>
+      </a>
+      <div class="project-name"><span class="live-dot"></span><span id="projectName">Untitled composition</span><button id="renameProject" class="icon-btn small" title="Renomear projeto">✎</button></div>
+      <div class="top-actions">
+        <button id="undoBtn" class="top-btn" title="Desfazer" disabled>↶ <span>Desfazer</span></button>
+        <button id="redoBtn" class="top-btn" title="Refazer" disabled>↷ <span>Refazer</span></button>
+        <button id="saveProjectBtn" class="top-btn">◫ <span>Salvar projeto</span></button>
+        <button id="exportTopBtn" class="top-export">Exportar vídeo <span>↗</span></button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="left-rail panel">
+        <div class="panel-head"><div><div class="eyebrow">01 / COMPOSIÇÃO</div><h1>Texto & layout</h1></div><span class="head-icon">Tt</span></div>
+        <section class="section-block">
+          <div class="field-label-row"><label for="mainText">Texto principal</label><span class="field-counter" id="mainCount">0/70</span></div>
+          <textarea id="mainText" class="text-input headline-input" maxlength="70" rows="2">Seu próximo</textarea>
+          <div class="field-label-row second-label"><label for="subText">Texto complementar</label><span class="field-counter" id="subCount">0/70</span></div>
+          <textarea id="subText" class="text-input" maxlength="70" rows="2">grande resultado.</textarea>
+          <div class="layout-control">
+            <span class="mini-label">DISPOSIÇÃO</span>
+            <div class="segmented" role="group" aria-label="Disposição do texto">
+              <button class="segment active" data-layout="stacked"><span class="layout-glyph stacked-glyph">▰<i></i></span>Empilhado</button>
+              <button class="segment" data-layout="inline"><span class="layout-glyph inline-glyph">▰ ▰</span>Lado a lado</button>
+            </div>
+          </div>
+          <div class="field-grid two">
+            <div><label class="mini-label" for="alignment">Alinhamento</label><select id="alignment" class="select"><option value="center">Centro</option><option value="left">Esquerda</option><option value="right">Direita</option></select></div>
+            <div><label class="mini-label" for="textGap">Distância</label><div class="input-with-unit"><input id="textGap" type="number" min="0" max="260" value="20"><span>px</span></div></div>
+          </div>
+        </section>
+
+        <div class="section-divider"></div>
+        <section class="section-block preset-section">
+          <div class="section-heading"><div><div class="eyebrow">02 / BIBLIOTECA</div><h2>Animações</h2></div><span class="count-chip" id="presetCount">16 efeitos</span></div>
+          <div class="category-tabs" id="categoryTabs">
+            <button class="cat-tab active" data-category="all">Tudo</button>
+            <button class="cat-tab" data-category="entrance">Entradas</button>
+            <button class="cat-tab" data-category="text">Texto</button>
+            <button class="cat-tab" data-category="accent">Destaques</button>
+            <button class="cat-tab" data-category="dynamic">Dinâmicas</button>
+          </div>
+          <div class="preset-grid" id="presetGrid">
+            <button class="preset-card active" data-preset="marker"><span class="preset-preview marker-preview"><b>Type</b><i></i></span><span class="preset-card-name">Marker sequence</span><span class="preset-tag">COMPOSTA · 2 FASES</span></button>
+            <button class="preset-card" data-preset="maskRise"><span class="preset-preview mask-preview"><b>Rise</b></span><span class="preset-card-name">Mask rise</span><span class="preset-tag">ENTRADA</span></button>
+            <button class="preset-card" data-preset="wordStagger"><span class="preset-preview stagger-preview"><b>WORD</b><b>STAGGER</b></span><span class="preset-card-name">Word stagger</span><span class="preset-tag">PALAVRA</span></button>
+            <button class="preset-card" data-preset="typewriter"><span class="preset-preview type-preview"><b>Type_</b></span><span class="preset-card-name">Typewriter</span><span class="preset-tag">CARACTERE</span></button>
+            <button class="preset-card" data-preset="charCascade"><span class="preset-preview char-preview"><b>C A S C A D E</b></span><span class="preset-card-name">Character cascade</span><span class="preset-tag">CARACTERE</span></button>
+            <button class="preset-card" data-preset="rotating"><span class="preset-preview rotate-preview"><b>ROTATE</b><i>FLIP</i></span><span class="preset-card-name">Rotating words</span><span class="preset-tag">DINÂMICA</span></button>
+            <button class="preset-card" data-preset="fadeLift"><span class="preset-preview fade-preview"><b>Fade up</b></span><span class="preset-card-name">Fade & lift</span><span class="preset-tag">ENTRADA</span></button>
+            <button class="preset-card" data-preset="slideIn"><span class="preset-preview slide-preview"><b>SLIDE →</b></span><span class="preset-card-name">Directional slide</span><span class="preset-tag">ENTRADA</span></button>
+            <button class="preset-card" data-preset="blurFocus"><span class="preset-preview blur-preview"><b>FOCUS</b></span><span class="preset-card-name">Blur focus</span><span class="preset-tag">ENTRADA</span></button>
+            <button class="preset-card" data-preset="tracking"><span class="preset-preview tracking-preview"><b>T R A C K</b></span><span class="preset-card-name">Tracking reveal</span><span class="preset-tag">TIPOGRAFIA</span></button>
+            <button class="preset-card" data-preset="flipUp"><span class="preset-preview flip-preview"><b>FLIP UP</b></span><span class="preset-card-name">Flip up</span><span class="preset-tag">3D FEEL</span></button>
+            <button class="preset-card" data-preset="scalePop"><span class="preset-preview scale-preview"><b>POP!</b></span><span class="preset-card-name">Scale pop</span><span class="preset-tag">IMPACTO</span></button>
+            <button class="preset-card" data-preset="glitch"><span class="preset-preview glitch-preview"><b>GLITCH</b></span><span class="preset-card-name">Digital glitch</span><span class="preset-tag">DINÂMICA</span></button>
+            <button class="preset-card" data-preset="underline"><span class="preset-preview under-preview"><b>Underline</b><i></i></span><span class="preset-card-name">Draw underline</span><span class="preset-tag">DESTAQUE</span></button>
+            <button class="preset-card" data-preset="wipe"><span class="preset-preview wipe-preview"><b>WIPE</b></span><span class="preset-card-name">Wipe reveal</span><span class="preset-tag">ENTRADA</span></button>
+            <button class="preset-card" data-preset="bounce"><span class="preset-preview bounce-preview"><b>BOUNCE</b></span><span class="preset-card-name">Soft bounce</span><span class="preset-tag">DINÂMICA</span></button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="stage panel">
+        <div class="stage-toolbar">
+          <div class="stage-title"><span class="eyebrow">CANVAS / 01</span><strong>Pré-visualização</strong><span class="preview-state"><i></i> AO VIVO</span></div>
+          <div class="stage-tools"><button class="icon-btn" id="safeAreaBtn" title="Mostrar área segura">⌗</button><button class="icon-btn" id="fullscreenBtn" title="Tela cheia">⛶</button><span class="size-pill" id="canvasDimensions">1080 × 1920</span></div>
+        </div>
+        <div class="canvas-stage" id="canvasStage">
+          <div class="canvas-wrap" id="canvasWrap"><canvas id="renderCanvas" width="1080" height="1920"></canvas><div class="safe-area hidden" id="safeArea"><span>SAFE AREA · 90%</span></div><div class="canvas-grain"></div></div>
+          <div class="stage-hint"><span>DRAG NÃO DISPONÍVEL</span><span>PREVIEW EM TEMPO REAL</span></div>
+        </div>
+        <div class="transport-panel">
+          <div class="transport-row">
+            <button id="playBtn" class="play-main" aria-label="Pausar">Ⅱ</button>
+            <button id="restartBtn" class="transport-btn" title="Recomeçar">↺</button>
+            <div class="timeline-wrap">
+              <div class="timeline-meta"><span>LINHA DO TEMPO</span><strong id="timeReadout">00:00.00 <i>/</i> 00:04.00</strong></div>
+              <div class="timeline-bar" id="timelineBar"><div class="timeline-progress" id="timelineProgress"></div><div class="timeline-playhead" id="timelinePlayhead"></div><input id="scrubber" type="range" min="0" max="4" value="0" step="0.01" aria-label="Posição da prévia"></div>
+              <div class="phase-track" id="phaseTrack"><span class="phase-entry">ENTRADA</span><span class="phase-marker">DESTAQUE</span><span class="phase-hold">HOLD</span></div>
+            </div>
+            <div class="transport-fps"><b id="previewFps">30</b><span>FPS</span></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="right-rail panel">
+        <div class="panel-head"><div><div class="eyebrow">03 / DIREÇÃO DE ARTE</div><h1>Estilo & movimento</h1></div><span class="head-icon sliders-icon">☷</span></div>
+        <section class="section-block compact-block">
+          <div class="subsection-title"><span>TIPOGRAFIA</span><span class="subsection-rule"></span></div>
+          <div class="field-grid two">
+            <div><label class="mini-label" for="fontFamily">Fonte principal</label>
+              <select id="fontFamily" class="select font-select">
+                <option value="Manrope">Manrope</option><option value="Space Grotesk">Space Grotesk</option><option value="DM Sans">DM Sans</option><option value="Outfit">Outfit</option><option value="Anton">Anton</option><option value="Archivo Black">Archivo Black</option><option value="Oswald">Oswald</option><option value="Playfair Display">Playfair Display</option><option value="DM Serif Display">DM Serif Display</option><option value="IBM Plex Mono">IBM Plex Mono</option>
+              </select>
+            </div>
+            <div><label class="mini-label" for="subFontFamily">Fonte complementar</label>
+              <select id="subFontFamily" class="select font-select">
+                <option value="same">Igual à principal</option><option value="Manrope">Manrope</option><option value="Space Grotesk">Space Grotesk</option><option value="DM Sans">DM Sans</option><option value="Outfit">Outfit</option><option value="Anton">Anton</option><option value="Archivo Black">Archivo Black</option><option value="Oswald">Oswald</option><option value="Playfair Display">Playfair Display</option><option value="DM Serif Display">DM Serif Display</option><option value="IBM Plex Mono">IBM Plex Mono</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-grid two top-gap"><div><label class="mini-label" for="fontWeight">Peso</label><select id="fontWeight" class="select"><option value="400">Regular</option><option value="500">Medium</option><option value="600">Semibold</option><option value="700" selected>Bold</option><option value="800">Extra bold</option><option value="900">Black</option></select></div><div><label class="mini-label" for="lineHeight">Entrelinha</label><div class="input-with-unit"><input id="lineHeight" type="number" min="0.7" max="2" step="0.05" value="1.05"><span>×</span></div></div></div>
+          <div class="slider-group"><div class="slider-head"><label for="mainSize">Tamanho principal</label><output id="mainSizeOut">150 px</output></div><input id="mainSize" type="range" min="48" max="260" value="150"></div>
+          <div class="slider-group"><div class="slider-head"><label for="subSize">Tamanho complementar</label><output id="subSizeOut">108 px</output></div><input id="subSize" type="range" min="32" max="220" value="108"></div>
+          <div class="slider-group"><div class="slider-head"><label for="tracking">Tracking</label><output id="trackingOut">0 px</output></div><input id="tracking" type="range" min="-5" max="18" step="0.5" value="0"></div>
+          <div class="upload-row"><label for="fontUpload" class="upload-button">＋ Importar fonte</label><input id="fontUpload" type="file" accept=".ttf,.otf,.woff,.woff2" hidden><span id="fontStatus">TTF · OTF · WOFF2</span></div>
+        </section>
+        <div class="section-divider"></div>
+        <section class="section-block compact-block">
+          <div class="subsection-title"><span>PALETA</span><span class="subsection-rule"></span></div>
+          <div class="color-list">
+            <div class="color-item"><label for="mainColor"><span class="color-swatch swatch-text"></span>Texto principal</label><input id="mainColor" type="color" value="#f5f2eb"><output id="mainColorOut">#F5F2EB</output></div>
+            <div class="color-item"><label for="subColor"><span class="color-swatch swatch-sub"></span>Complemento</label><input id="subColor" type="color" value="#b8f36b"><output id="subColorOut">#B8F36B</output></div>
+            <div class="color-item"><label for="markerColor"><span class="color-swatch swatch-marker"></span>Marca-texto</label><input id="markerColor" type="color" value="#d5ff57"><output id="markerColorOut">#D5FF57</output></div>
+            <div class="color-item"><label for="bgColor"><span class="color-swatch swatch-bg"></span>Fundo</label><input id="bgColor" type="color" value="#111310"><output id="bgColorOut">#111310</output></div>
+          </div>
+          <div class="palette-presets"><button class="palette-dot active" data-palette="acid" title="Acid editorial"></button><button class="palette-dot" data-palette="paper" title="Paper blue"></button><button class="palette-dot" data-palette="ember" title="Ember"></button><button class="palette-dot" data-palette="violet" title="Violet"></button><button class="palette-dot" data-palette="mono" title="Mono"></button></div>
+        </section>
+        <div class="section-divider"></div>
+        <section class="section-block compact-block motion-settings">
+          <div class="subsection-title"><span>ANIMAÇÃO</span><span class="subsection-rule"></span></div>
+          <div id="markerSettings" class="sequence-settings">
+            <div class="sequence-head"><span class="sequence-number">A</span><div><b>Entrada do texto</b><small>Primeiro a mensagem aparece</small></div></div>
+            <select id="entryPreset" class="select"><option value="maskRise">Mask rise</option><option value="fadeLift">Fade & lift</option><option value="slideIn">Slide from left</option><option value="scalePop">Scale in</option><option value="blurFocus">Blur to focus</option><option value="wordStagger">Word stagger</option><option value="typewriter">Typewriter</option></select>
+            <div class="sequence-connector"><i></i><span>DEPOIS QUE O TEXTO ENTRAR</span></div>
+            <div class="sequence-head"><span class="sequence-number lime">B</span><div><b>Marca-texto</b><small>Traço desenhado sobre a palavra</small></div></div>
+            <div class="field-grid two"><div><label class="mini-label" for="highlightTarget">Aplicar em</label><select id="highlightTarget" class="select"><option value="main">Principal</option><option value="sub">Complemento</option><option value="both">Ambos</option></select></div><div><label class="mini-label" for="markerStyle">Traço</label><select id="markerStyle" class="select"><option value="brush">Pincel</option><option value="block">Faixa sólida</option><option value="underline">Sublinhado</option></select></div></div>
+          </div>
+          <div class="slider-group"><div class="slider-head"><label for="speed">Velocidade geral</label><output id="speedOut">1.00×</output></div><input id="speed" type="range" min="0.35" max="2.5" step="0.05" value="1"></div>
+          <div class="slider-group"><div class="slider-head"><label for="stagger">Stagger entre palavras</label><output id="staggerOut">90 ms</output></div><input id="stagger" type="range" min="0" max="240" step="5" value="90"></div>
+          <div class="field-grid two top-gap"><div><label class="mini-label" for="easing">Curva</label><select id="easing" class="select"><option value="expo">Expo out</option><option value="power">Power 3</option><option value="smooth">Smooth</option><option value="back">Back out</option><option value="elastic">Soft elastic</option><option value="linear">Linear</option></select></div><div><label class="mini-label" for="duration">Duração total</label><div class="input-with-unit"><input id="duration" type="number" min="1" max="12" step="0.5" value="4"><span>s</span></div></div></div>
+        </section>
+        <div class="section-divider"></div>
+        <section class="section-block compact-block export-settings">
+          <div class="subsection-title"><span>EXPORTAÇÃO</span><span class="subsection-rule"></span></div>
+          <div class="ratio-select-grid" id="ratioGrid"><button class="ratio-option active" data-ratio="9:16"><b>9:16</b><small>Reels</small></button><button class="ratio-option" data-ratio="1:1"><b>1:1</b><small>Quadrado</small></button><button class="ratio-option" data-ratio="16:9"><b>16:9</b><small>YouTube</small></button><button class="ratio-option" data-ratio="4:5"><b>4:5</b><small>Feed</small></button><button class="ratio-option" data-ratio="4:3"><b>4:3</b><small>Classic</small></button><button class="ratio-option" data-ratio="3:4"><b>3:4</b><small>Portrait</small></button></div>
+          <div class="field-grid two top-gap"><div><label class="mini-label" for="resolution">Resolução</label><select id="resolution" class="select"><option value="1080">Full HD</option><option value="1440">2K</option><option value="2160">4K</option></select></div><div><label class="mini-label" for="fps">Frame rate</label><select id="fps" class="select"><option value="30">30 FPS</option><option value="60">60 FPS</option></select></div></div>
+          <div class="export-preview-spec"><span><i></i> MP4 · H.264 · Sem áudio</span><b id="exportDimensions">1080 × 1920</b></div>
+          <button id="exportBtn" class="export-button"><span>Exportar MP4</span><b>↗</b></button>
+          <div class="export-progress hidden" id="exportProgress"><div class="progress-line"><i id="exportProgressFill"></i></div><div class="progress-copy"><span id="exportStatus">Preparando quadros…</span><b id="exportPercent">0%</b></div></div>
+          <p class="export-footnote">Render quadro a quadro no navegador. O primeiro uso carrega o codificador.</p>
+        </section>
+      </aside>
+    </main>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
